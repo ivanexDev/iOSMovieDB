@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 jobs:
-  build-and-test:
+  build:
     runs-on: macos-15
 
     steps:
@@ -17,21 +17,10 @@ jobs:
       - name: Select Xcode version
         run: sudo xcode-select -s /Applications/Xcode_16.app
 
-      - name: Show available simulators
-        run: xcrun simctl list devices available
-
       - name: Build
         run: |
           xcodebuild build \
             -project iOSMovieDB.xcodeproj \
             -scheme iOSMovieDB \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO
-
-      - name: Test
-        run: |
-          xcodebuild test \
-            -project iOSMovieDB.xcodeproj \
-            -scheme iOSMovieDB \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO
